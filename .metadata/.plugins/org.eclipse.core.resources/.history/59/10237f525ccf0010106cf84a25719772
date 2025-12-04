@@ -1,0 +1,13 @@
+package com.alpha.dummyproject.Controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.alpha.dummyproject.Entity.Driver;
+
+public class DriverController {
+	@PostMapping("/savedriver")
+	public void SaveDriver(@RequestBody Driver d) {
+	}
+
+}

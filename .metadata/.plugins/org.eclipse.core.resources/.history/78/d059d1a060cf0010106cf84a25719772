@@ -1,0 +1,79 @@
+package com.alpha.dummyproject.Services;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.alpha.dummyproject.Entity.Driver;
+import com.alpha.dummyproject.Entity.Location;
+import com.alpha.dummyproject.Entity.Vehcile;
+import com.alpha.dummyproject.Repositry.DriverRepo;
+import com.alpha.dummyproject.dto.DriverReqDto;
+
+import org.json.JSONObject;
+
+@Service
+public class DriverServices {
+
+    @Value("${locationiq.api.key}")
+    private String apiKey;
+
+    @Value("${locationiq.api.url}")
+    private String apiUrl;
+
+    @Value("${locationiq.api.format}")
+    private String format;
+
+    private final DriverRepo driverRepo;
+
+    public DriverServices(DriverRepo driverRepo) {
+        this.driverRepo = driverRepo;
+    }
+
+    // Fetch city / suburb based on coordinates
+    private String getCityFromLatLong(double lat, double lon) {
+
+        String url = apiUrl + "?key=" + apiKey + "&lat=" + lat + "&lon=" + lon + "&format=" + format;
+
+        RestTemplate restTemplate = new RestTemplate();
+        String response = restTemplate.getForObject(url, String.class);
+
+        JSONObject obj = new JSONObject(response);
+
+        if (!obj.has("address")) return "Unknown";
+
+        JSONObject address = obj.getJSONObject("address");
+
+        // Return area-level names first
+        if (address.has("suburb")) return address.getString("suburb");   // Gachibowli, Madhapur
+        if (address.has("town")) return address.getString("town");
+        if (address.has("village")) return address.getString("village");
+
+        // Fallback
+        if (address.has("city")) return address.getString("city");
+
+        return "Unknown";
+    }
+
+    // Save driver with auto-fetched city
+    public Driver saveDriver(DriverReqDto request) {
+
+        Vehcile vehicle = request.getVehcile();
+        Location loc = vehicle.getLocation();
+
+        double lat = loc.getLatitude();
+        double lon = loc.getLongitude();
+
+        // Fetch city or suburb
+        String city = getCityFromLatLong(lat, lon);
+        loc.setCity(city);
+
+        // Create Driver entity
+        Driver driver = new Driver();
+        driver.setName(request.getName());
+        driver.setLicenseno(request.getLicenseno());
+        driver.setVehcile(vehicle); // cascade will save location also
+
+        return driverRepo.save(driver);
+    }
+}

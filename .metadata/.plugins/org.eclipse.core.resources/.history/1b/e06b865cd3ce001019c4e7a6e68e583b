@@ -1,0 +1,14 @@
+package com.alpha.dummyproject.Entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
+public class Vehcile {
+	@Id
+	private int id;
+	private String vehcilename;
+	private long vehcileno;
+	private Location location;
+
+}

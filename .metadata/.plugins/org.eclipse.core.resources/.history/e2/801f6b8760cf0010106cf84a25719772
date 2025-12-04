@@ -1,0 +1,69 @@
+package com.alpha.dummyproject.Services;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.alpha.dummyproject.Entity.Driver;
+import com.alpha.dummyproject.Entity.Location;
+import com.alpha.dummyproject.Entity.Vehcile;
+import com.alpha.dummyproject.Repositry.DriverRepo;
+import com.alpha.dummyproject.dto.DriverReqDto;
+import org.json.JSONObject;
+
+@Service
+public class DriverServices {
+
+    @Value("${locationiq.api.key}")
+    private String apiKey;
+
+    @Value("${locationiq.api.url}")
+    private String apiUrl;
+
+    @Value("${locationiq.api.format}")
+    private String format;
+
+    private final DriverRepo driverRepo;
+
+    public DriverServices(DriverRepo driverRepo) {
+        this.driverRepo = driverRepo;
+    }
+
+    // Fetch city from external API
+    private String getCityFromLatLong(double lat, double lon) {
+
+        String url = apiUrl + "?key=" + apiKey + "&lat=" + lat + "&lon=" + lon + "&format=" + format;
+
+        RestTemplate restTemplate = new RestTemplate();
+        String response = restTemplate.getForObject(url, String.class);
+
+        JSONObject obj = new JSONObject(response);
+        JSONObject address = obj.getJSONObject("address");
+
+        if (address.has("city")) return address.getString("city");
+        if (address.has("town")) return address.getString("town");
+        if (address.has("village")) return address.getString("village");
+
+        return "Unknown";
+    }
+
+    // Save driver with auto-fetched city
+    public Driver saveDriver(DriverReqDto request) {
+
+        Vehcile vehicle = request.getVehcile();
+        Location loc = vehicle.getLocation();
+
+        // call API to fetch city
+        String city = getCityFromLatLong(loc.getLatitude(), loc.getLongitude());
+        loc.setCity(city);
+
+        vehicle.setLocation(loc);
+
+        Driver driver = new Driver();
+        driver.setName(request.getName());
+        driver.setLicenseno(request.getLicenseno());
+        driver.setVehcile(vehicle);
+
+        return driverRepo.save(driver);
+    }
+}

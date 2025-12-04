@@ -1,0 +1,53 @@
+package com.alpha.dummyproject.Entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
+public class Vehcile {
+	@Id
+	private int id;
+	public Vehcile(int id, String vehcilename, long vehcileno, String location) {
+		super();
+		this.id = id;
+		this.vehcilename = vehcilename;
+		this.vehcileno = vehcileno;
+		this.location = location;
+	}
+	public Vehcile() {
+		// TODO Auto-generated constructor stub
+	}
+	@Override
+	public String toString() {
+		return "Vehcile [id=" + id + ", vehcilename=" + vehcilename + ", vehcileno=" + vehcileno + ", location="
+				+ location + "]";
+	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public String getVehcilename() {
+		return vehcilename;
+	}
+	public void setVehcilename(String vehcilename) {
+		this.vehcilename = vehcilename;
+	}
+	public long getVehcileno() {
+		return vehcileno;
+	}
+	public void setVehcileno(long vehcileno) {
+		this.vehcileno = vehcileno;
+	}
+	public String getLocation() {
+		return location;
+	}
+	public void setLocation(String location) {
+		this.location = location;
+	}
+	private String vehcilename;
+	private long vehcileno;
+	private String location;
+
+}

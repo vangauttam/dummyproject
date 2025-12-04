@@ -1,0 +1,22 @@
+package com.alpha.dummyproject.Controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.alpha.dummyproject.DTO.DriverRequest;
+import com.alpha.dummyproject.Entity.Driver;
+import com.alpha.dummyproject.Services.DriverServices;
+import com.alpha.dummyproject.dto.DriverReqDto;
+import com.alpha.dummyproject.Service.DriverService;
+
+@RestController
+@RequestMapping("/driver")
+public class DriverController {
+
+    @Autowired
+    private DriverServices driverService;
+
+    @PostMapping("/save")
+    public Driver saveDriver(@RequestBody DriverReqDto request) {
+        return driverService.saveDriver(request);
+    }

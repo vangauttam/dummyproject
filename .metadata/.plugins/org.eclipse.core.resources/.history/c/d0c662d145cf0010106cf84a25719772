@@ -1,0 +1,77 @@
+package com.alpha.dummyproject.Entity;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+@Entity
+public class Driver {
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private int id;
+	private String name;
+	private int age;
+	private double salary;
+	private String licenseno;
+	@OneToOne(cascade = CascadeType.ALL)
+	
+	private Vehcile vehcile;
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public int getAge() {
+		return age;
+	}
+	public void setAge(int age) {
+		this.age = age;
+	}
+	public double getSalary() {
+		return salary;
+	}
+	public Driver() {
+		// TODO Auto-generated constructor stub
+	}
+	public Driver(int id, String name, int age, double salary, String licenseno, Vehcile vehcile) {
+		super();
+		this.id = id;
+		this.name = name;
+		this.age = age;
+		this.salary = salary;
+		this.licenseno = licenseno;
+		this.vehcile = vehcile;
+	}
+	public void setSalary(double salary) {
+		this.salary = salary;
+	}
+	public String getLicenseno() {
+		return licenseno;
+	}
+	public void setLicenseno(String licenseno) {
+		this.licenseno = licenseno;
+	}
+	public Vehcile getVehcile() {
+		return vehcile;
+	}
+	public void setVehcile(Vehcile vehcile) {
+		this.vehcile = vehcile;
+	}
+	@Override
+	public String toString() {
+		return "Driver [id=" + id + ", name=" + name + ", age=" + age + ", salary=" + salary + ", licenseno="
+				+ licenseno + ", vehcile=" + vehcile + "]";
+	}
+	
+	
+
+}

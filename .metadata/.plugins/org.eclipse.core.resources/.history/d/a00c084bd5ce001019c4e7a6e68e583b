@@ -1,0 +1,10 @@
+package com.alpha.dummyproject.Entity;
+
+import jakarta.persistence.Embeddable;
+
+@Embeddable
+public class Location {
+	private String longitude;
+	private String latitude;
+
+}
